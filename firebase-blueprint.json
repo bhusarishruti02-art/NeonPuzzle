@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Player progression, streak, hints, and unlocked achievement badges.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the player." },
+        "displayName": { "type": "string", "description": "Player display nickname." },
+        "avatarEmoji": { "type": "string", "description": "Player neon avatar icon." },
+        "totalScore": { "type": "integer", "description": "Cumulative player score." },
+        "xp": { "type": "integer", "description": "Total experience points." },
+        "level": { "type": "integer", "description": "Current player level." },
+        "hintsRemaining": { "type": "integer", "description": "Available puzzle hints." },
+        "currentStreak": { "type": "integer", "description": "Consecutive active days." },
+        "bestStreak": { "type": "integer", "description": "Highest streak achieved." },
+        "lastDailyClaimDay": { "type": "string", "description": "YYYY-MM-DD of last daily login reward claim." },
+        "lastDailyPuzzleDay": { "type": "string", "description": "YYYY-MM-DD of last daily challenge win." },
+        "gamesPlayed": { "type": "integer", "description": "Total games started or completed." },
+        "gamesWon": { "type": "integer", "description": "Total games won." },
+        "unlockedBadges": { "type": "array", "description": "Unlocked achievement badge IDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of profile creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "avatarEmoji",
+        "totalScore",
+        "xp",
+        "level",
+        "hintsRemaining",
+        "currentStreak",
+        "bestStreak",
+        "lastDailyClaimDay",
+        "lastDailyPuzzleDay",
+        "gamesPlayed",
+        "gamesWon",
+        "unlockedBadges",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameSessionRecord": {
+      "title": "GameSessionRecord",
+      "description": "Completed puzzle match record for player progress history.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "gameId": { "type": "string", "description": "Puzzle category identifier." },
+        "difficulty": { "type": "string", "description": "Difficulty tier." },
+        "score": { "type": "integer", "description": "Final session score." },
+        "durationSeconds": { "type": "integer", "description": "Elapsed play duration in seconds." },
+        "hintsUsed": { "type": "integer", "description": "Number of hints consumed." },
+        "won": { "type": "boolean", "description": "Whether the puzzle was solved." },
+        "dailyChallenge": { "type": "boolean", "description": "Whether played as daily challenge." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of completion." }
+      },
+      "required": [
+        "userId",
+        "gameId",
+        "difficulty",
+        "score",
+        "durationSeconds",
+        "hintsUsed",
+        "won",
+        "dailyChallenge",
+        "createdAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII global ranking entry keyed by userId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Player Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Public gamer nickname." },
+        "avatarEmoji": { "type": "string", "description": "Public gamer avatar icon." },
+        "totalScore": { "type": "integer", "description": "Ranked cumulative score." },
+        "level": { "type": "integer", "description": "Player level." },
+        "gamesWon": { "type": "integer", "description": "Total wins." },
+        "bestStreak": { "type": "integer", "description": "Best daily streak." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of entry creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last rank update." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "avatarEmoji",
+        "totalScore",
+        "level",
+        "gamesWon",
+        "bestStreak",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MultiplayerRoom": {
+      "title": "MultiplayerRoom",
+      "description": "Head-to-head puzzle challenge room shared between two players.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "description": "Short join code for the room." },
+        "hostId": { "type": "string", "description": "Host Firebase Auth UID." },
+        "hostName": { "type": "string", "description": "Host display name." },
+        "guestId": { "type": "string", "description": "Guest Firebase Auth UID once joined." },
+        "guestName": { "type": "string", "description": "Guest display name once joined." },
+        "gameId": { "type": "string", "description": "Puzzle category identifier." },
+        "difficulty": { "type": "string", "description": "Difficulty tier." },
+        "puzzleSeed": { "type": "integer", "description": "Deterministic seed shared by both players." },
+        "status": { "type": "string", "enum": ["waiting", "playing", "finished"], "description": "Room lifecycle state." },
+        "hostScore": { "type": "integer", "description": "Host score." },
+        "guestScore": { "type": "integer", "description": "Guest score." },
+        "hostFinished": { "type": "boolean", "description": "Whether host completed the puzzle." },
+        "guestFinished": { "type": "boolean", "description": "Whether guest completed the puzzle." },
+        "winnerId": { "type": "string", "description": "Winner UID or DRAW." },
+        "memberUids": { "type": "array", "description": "Participating player UIDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of room creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": [
+        "roomCode",
+        "hostId",
+        "hostName",
+        "gameId",
+        "difficulty",
+        "puzzleSeed",
+        "status",
+        "hostScore",
+        "guestScore",
+        "hostFinished",
+        "guestFinished",
+        "memberUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player profile, progress, hints, streaks, and badges."
+    },
+    "/users/{userId}/game_history/{sessionId}": {
+      "schema": { "$ref": "#/entities/GameSessionRecord" },
+      "description": "Subcollection of player's completed puzzle sessions."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global leaderboard rankings (non-PII)."
+    },
+    "/multiplayer_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MultiplayerRoom" },
+      "description": "Real-time head-to-head puzzle challenge rooms."
+    }
+  }
+}

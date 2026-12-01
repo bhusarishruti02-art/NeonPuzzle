@@ -1,0 +1,6 @@
+{
+  "name": "NeonPuzzle",
+  "description": "A neon puzzle gaming hub with 8 interactive puzzle games, daily challenges, streaks, achievements, leaderboards, and multiplayer challenges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
